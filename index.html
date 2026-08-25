@@ -6,37 +6,62 @@
   <title>Tour Divide Supply</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="scene">
-    <div class="notebook-wrap">
-      <img class="page page-3" src="Layer_1 Large.png" alt="" />
-      <img class="page page-2" src="Layer_1-1 Large.png" alt="" />
-      <img class="page page-1" src="Layer_1-2 Large.png" alt="" />
-      <img class="notebook" src="notebook Large.png" alt="Ride Journal Notebook" />
-    </div>
-    <div class="phone-wrap">
-      <img class="phone app" src="iphone-2.png" alt="Tour Divide Supply App" />
-      <img class="phone splash" src="iphone.png" alt="Tour Divide Supply" />
-    </div>
-  </div>
+  <div class="dev-badge">Coming Soon</div>
 
-  <img class="bottom-lockup" src="Logo Lockup.svg" alt="tourdividesupply.com" id="logo-lockup" />
-
-  <!-- About modal -->
-  <div class="modal-overlay" id="modal">
-    <div class="modal">
-      <div class="modal-body">
-        <button class="modal-close" id="modal-close">&times;</button>
-        <p>TourDivideSupply.com was created by <a class="highlight" href="https://jjjjust.in" target="_blank">JJJJustin</a>, an avid bikepacker and product designer who has ridden over 5,000 miles on the Tour Divide route. This is a preview of two tools built for riders planning or remembering their time on the Divide.</p>
-        <p>The <span class="highlight">Ride Journal</span> is a waterproof, pocket-sized notebook, the same size as a passport, a nod to a route that crosses borders. It's made to disappear into a jersey pocket or handlebar bag, ready for sketching maps, tracking daily miles, noting resupply conditions, or capturing what it felt like in the moment.</p>
-        <p>The <span class="highlight">app</span> is a digital companion, a place to organize notes, track towns along the 2,745 mile route from Banff to Antelope Wells, and store addresses, hours, and phone numbers so resupplies stay quick and efficient, while still holding onto the parts of the ride that never show up on Strava.</p>
+  <section class="hero">
+    <div class="scene">
+      <div class="notebook-wrap">
+        <img class="page page-3" src="Layer_1 Large.png" alt="" />
+        <img class="page page-2" src="Layer_1-1 Large.png" alt="" />
+        <img class="page page-1" src="Layer_1-2 Large.png" alt="" />
+        <img class="notebook" src="notebook Large.png" alt="Ride Journal Notebook" />
+      </div>
+      <div class="phone-wrap">
+        <img class="phone app" src="iphone-2.png" alt="Tour Divide Supply App" />
+        <img class="phone splash" src="iphone.png" alt="Tour Divide Supply" />
       </div>
     </div>
-  </div>
+
+    <img class="bottom-lockup" src="Logo Lockup.svg" alt="tourdividesupply.com" id="logo-lockup" />
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-body">
+      <h2 class="about-heading">Two tools, one route</h2>
+      <p class="about-intro">Built for riders planning or remembering their time on the Tour Divide.</p>
+
+      <div class="feature">
+        <div class="feature-media">
+          <img src="notebook Large.png" alt="Tour Divide Supply Ride Journal notebook" />
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">The Notebook</p>
+          <h3>Ride Journal</h3>
+          <p>A waterproof, pocket-sized notebook, the same size as a passport, a nod to a route that crosses borders. It's made to disappear into a jersey pocket or handlebar bag, ready for sketching maps, tracking daily miles, noting resupply conditions, or capturing what it felt like in the moment.</p>
+        </div>
+      </div>
+
+      <div class="feature feature-reverse">
+        <div class="feature-media">
+          <img src="iphone-2.png" alt="Tour Divide Supply app showing the route" />
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">The App</p>
+          <h3>Digital Companion</h3>
+          <p>A place to organize notes, track towns along the 2,745 mile route from Banff to Antelope Wells, and store addresses, hours, and phone numbers so resupplies stay quick and efficient, while still holding onto the parts of the ride that never show up on Strava.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Tour Divide Supply &middot; Built by <a class="highlight" href="https://jjjjust.in" target="_blank">JJJJustin</a></p>
+  </footer>
 
   <script>
     const isTouch = () => window.matchMedia('(hover: none)').matches;
@@ -80,12 +105,11 @@
     });
 
     const logo = document.getElementById('logo-lockup');
-    const modal = document.getElementById('modal');
-    const modalClose = document.getElementById('modal-close');
+    const about = document.getElementById('about');
 
-    logo.addEventListener('click', () => modal.classList.add('open'));
-    modalClose.addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    logo.addEventListener('click', () => about.scrollIntoView({ behavior: 'smooth' }));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
