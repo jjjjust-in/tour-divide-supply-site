@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Resupply Builder · Tour Divide Supply</title>
+<meta name="description" content="Build your Tour Divide resupply list town by town and save a file for the Tour Divide Supply app." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<style>
+/* Layout: one phone-width column like the app; a sticky bar at the bottom holds the save action. */
+:root {
+  --blue: #40C8EF;
+  --blue-deep: #00B6EB;
+  --blue-wash: #F5FCFF;
+  --ink: #231F20;
+  --muted: rgba(35, 31, 32, 0.6);
+  --paper: #ffffff;
+  --warn: #FF6B35;
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 0;
+}
+.wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; padding-bottom: 120px; }
+
+.label, .town-head {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+button { font-family: var(--font); font-weight: 600; letter-spacing: -0.01em; }
+header { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.home { display: block; width: min(260px, 70vw); margin-bottom: 18px; opacity: 0.85; transition: opacity .2s; }
+.home:hover { opacity: 1; }
+.home img { display: block; width: 100%; height: auto; }
+.eyebrow { margin: 0; font: 700 13px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+h1 { margin: 0; font-family: var(--font); font-size: 34px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+header p { margin: 0; color: #5c5c5c; font: 600 15px/1.7 var(--mono); max-width: 46ch; text-wrap: balance; }
+@media (max-width: 700px) { h1 { font-size: 26px; } header p { font-size: 13px; } }
+.site-footer { text-align: center; font: 600 13px/1.5 var(--mono); color: #6b6b6b; margin: 8px 0 0; }
+.site-footer a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
+
+.card { border: 2px solid var(--blue); border-radius: 8px; background: var(--paper); }
+.pad { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+.start { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.start .full { grid-column: 1 / -1; }
+
+button {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 2px solid var(--blue);
+  background: var(--paper);
+  color: var(--blue);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:hover { background: var(--blue-wash); }
+button.primary { background: var(--blue); color: #fff; }
+button.primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+button.quiet { border-color: transparent; background: transparent; color: var(--muted); min-height: 36px; padding: 0 8px; }
+button.quiet:hover { color: var(--ink); background: transparent; }
+button.danger:hover { color: var(--warn); }
+button:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(64, 200, 239, 0.45); outline-offset: 2px; }
+
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field .label { font-size: 12px; color: var(--ink); }
+.field .label em { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; }
+input, select {
+  font: 400 15px/1.3 var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--blue);
+  border-radius: 8px;
+  height: 44px;
+  padding: 0 12px;
+  width: 100%;
+  min-width: 0;
+}
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+input::placeholder { color: rgba(35, 31, 32, 0.35); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
+.actions { display: flex; gap: 8px; }
+.actions button { flex: 1; }
+.form-title { font-size: 13px; font-weight: 600; color: var(--blue); }
+.error { margin: 0; color: var(--warn); font-size: 13px; }
+
+.notice { margin: 0; font-size: 13px; color: var(--muted); text-align: center; min-height: 1.45em; }
+
+/* The list mirrors the app's Itinerary: mile in a narrow left cell, town to the right */
+.list { display: flex; flex-direction: column; }
+.town-block + .town-block { border-top: 2px solid var(--blue); }
+.town-head { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; background: var(--blue-wash); font-size: 12px; min-height: 30px; }
+.town-head .mile { text-align: center; border-right: 2px solid var(--blue); align-self: stretch; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.town-head .name { padding: 0 12px; }
+.town-head .n { padding: 0 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stop { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 12px 10px 72px; border-top: 1px solid rgba(64, 200, 239, 0.35); }
+.stop.editing { background: #FFF8E6; }
+.stop strong { display: block; font-weight: 600; font-size: 14px; }
+.stop span { display: block; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.stop .btns { display: flex; align-items: start; }
+.empty { padding: 28px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+.empty strong { display: block; color: var(--ink); font-weight: 500; text-transform: uppercase; font-size: 13px; margin-bottom: 4px; }
+
+details { font-size: 13px; }
+summary { cursor: pointer; color: var(--muted); font-weight: 500; text-transform: uppercase; font-size: 12px; padding: 4px 0; }
+pre { margin: 8px 0 0; max-height: 280px; overflow: auto; background: var(--blue-wash); border: 1px solid var(--blue); border-radius: 8px; padding: 12px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+
+.how { font: 600 14px/1.6 var(--mono); color: #5c5c5c; display: flex; flex-direction: column; gap: 6px; }
+.how p { margin: 0; }
+.how ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.how b { color: var(--ink); font-weight: 600; }
+
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 2px solid var(--blue);
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.bar-in { max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+.bar .count { flex: 1; min-width: 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar .count b { color: var(--ink); font-weight: 600; }
+.undo { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 6px 6px 14px; font-size: 13px; }
+.undo button { border-color: transparent; background: transparent; color: var(--blue); min-height: 36px; }
+.undo button:hover { background: rgba(255, 255, 255, 0.08); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: no-preference) { button, input, select { transition: background-color .15s, border-color .15s, color .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="/" aria-label="Tour Divide Supply home"><img src="Logo Lockup.svg" alt="tourdividesupply.com" /></a>
+    <p class="eyebrow">Tools</p>
+    <h1>Resupply Builder</h1>
+    <p>Build your list of stores town by town, then save a file you can import into the Tour Divide Supply app.</p>
+  </header>
+
+  <section class="card pad" aria-labelledby="start-title">
+    <div class="label form-title" id="start-title">Start from</div>
+    <div class="start">
+      <button id="load-backup" type="button">Your backup file</button>
+      <button id="load-builtin" type="button">The app's list</button>
+      <button id="clear-all" type="button" class="full quiet danger">Start empty</button>
+    </div>
+    <input id="backup-file" type="file" accept=".json,application/json" class="sr" tabindex="-1" aria-hidden="true">
+    <p class="notice" id="notice" role="status"></p>
+  </section>
+
+  <form class="card pad" id="form" novalidate>
+    <div class="label form-title" id="form-title">Add a resupply</div>
+    <label class="field">
+      <span class="label">Town</span>
+      <select id="f-town" required></select>
+    </label>
+    <label class="field">
+      <span class="label">Store name</span>
+      <input id="f-name" placeholder="Ridley's Family Market" autocomplete="off" required>
+    </label>
+    <div class="row2">
+      <label class="field">
+        <span class="label">Hours <em>optional</em></span>
+        <input id="f-hours" placeholder="Mon–Sat 8am–6pm" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="label">Phone <em>optional</em></span>
+        <input id="f-phone" type="tel" placeholder="(307) 367-4131" autocomplete="off">
+      </label>
+    </div>
+    <label class="field">
+      <span class="label">Address <em>optional</em></span>
+      <input id="f-address" placeholder="55 S Fremont Ave, Pinedale, WY" autocomplete="off">
+    </label>
+    <p class="error" id="form-error" hidden></p>
+    <div class="actions">
+      <button type="button" id="cancel-edit" hidden>Cancel</button>
+      <button type="submit" class="primary" id="submit">Add resupply</button>
+    </div>
+  </form>
+
+  <section class="card" aria-label="Your resupplies">
+    <div class="list" id="list"></div>
+  </section>
+
+  <details>
+    <summary>Show the file</summary>
+    <pre id="preview"></pre>
+  </details>
+
+  <section class="how" aria-label="How to use the file">
+    <ol>
+      <li>Save the file, then get it onto your phone (AirDrop, iCloud Drive or email).</li>
+      <li>In the app, open <b>Settings</b> and tap <b>Import Data</b>, then pick the file.</li>
+      <li>The file replaces <b>only your resupplies</b>. Journal entries and settings stay as they are.</li>
+    </ol>
+    <p>Your list is kept in this browser until you clear it, so you can come back and keep going.</p>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Tour Divide Supply &middot; Built by <a href="https://jjjjust.in" target="_blank" rel="noopener">JJJJustin</a></p>
+  </footer>
+</div>
+
+<div class="bar">
+  <div class="bar-in" id="bar"></div>
+</div>
+
+<script>
+// Towns in route order (southbound), with the ids the app uses
+const TOWNS = [["1","Banff","AB",0],["2","Fernie","BC",155],["3","Eureka","MT",270],["4","Whitefish","MT",360],["5","Ovando","MT",530],["16","Lincoln","MT",570],["17","Helena","MT",630],["18","Butte","MT",700],["19","Wise River","MT",755],["6","Lima","MT",890],["8","Island Park","ID",990],["9","Pinedale","WY",1215],["20","Atlantic City","WY",1300],["21","Wamsutter","WY",1400],["11","Steamboat Springs","CO",1535],["22","Frisco","CO",1665],["23","Hartsel","CO",1730],["13","Salida","CO",1775],["14","Del Norte","CO",1930],["24","Abiquiu","NM",2100],["25","Cuba","NM",2175],["26","Grants","NM",2300],["27","Pie Town","NM",2370],["28","Silver City","NM",2545],["29","Hachita","NM",2630],["15","Antelope Wells","NM",2700]]
+  .map(([id, name, state, mile]) => ({ id, name, state, mile }));
+const TOWN_BY_ID = Object.fromEntries(TOWNS.map((t) => [t.id, t]));
+
+// The stores that come with the app on a fresh install
+const BUILT_IN = [["1","Safeway Banff","7:00 AM - 11:00 PM Daily","(403) 762-5329","318 Marten St, Banff, AB T1L 1B2"],["1","IGA Banff","8:00 AM - 10:00 PM Daily","(403) 762-3663","201 Bear St, Banff, AB T1L 1A8"],["2","Fernie Mountain Market","7:00 AM - 9:00 PM Daily","(250) 423-4844","491 3rd Ave, Fernie, BC V0B 1M0"],["2","Safeway Fernie","7:00 AM - 10:00 PM Daily","(250) 423-3626","1191 7th Ave, Fernie, BC V0B 1M5"],["3","Tobacco Valley Market","7:00 AM - 9:00 PM Daily","(406) 297-7121","238 Dewey Ave, Eureka, MT 59917"],["4","Super 1 Foods","6:00 AM - 11:00 PM Daily","(406) 862-9350","1700 Baker Ave, Whitefish, MT 59937"],["4","Third Street Market","8:00 AM - 9:00 PM Daily","(406) 862-5054","244 Spokane Ave, Whitefish, MT 59937"],["4","Natural Foods Market","8:00 AM - 7:00 PM Daily","(406) 862-3663","1120 Baker Ave, Whitefish, MT 59937"],["5","Blackfoot Angler","7:00 AM - 9:00 PM Daily (Summer)","(406) 793-5666","304 Main St, Ovando, MT 59854"],["16","Lincoln Mini Mart","6:00 AM - 10:00 PM Daily","(406) 362-4333","116 Main St, Lincoln, MT 59639"],["16","Blackfoot Commercial Company","8:00 AM - 7:00 PM Mon-Sat","(406) 362-4231","145 Main St, Lincoln, MT 59639"],["17","Safeway Helena","6:00 AM - 11:00 PM Daily","(406) 443-3020","2100 Cedar St, Helena, MT 59601"],["17","Natural Foods Market","8:00 AM - 8:00 PM Daily","(406) 443-5150","1505 Euclid Ave, Helena, MT 59601"],["18","Walmart Supercenter","6:00 AM - 11:00 PM Daily","(406) 494-6666","3901 Harrison Ave, Butte, MT 59701"],["18","Town Pump","24 Hours","(406) 723-5107","1019 S Montana St, Butte, MT 59701"],["19","Wise River Club","11:00 AM - 9:00 PM Daily","(406) 832-3258","39 Main St, Wise River, MT 59762"],["6","Mountain View Co-op","8:00 AM - 6:00 PM Mon-Sat","(406) 276-3511","30 N Main St, Lima, MT 59739"],["8","Wild West Market","7:00 AM - 9:00 PM Daily","(208) 558-7443","3769 US-20, Island Park, ID 83429"],["8","Pond's Lodge Store","7:00 AM - 8:00 PM Daily","(208) 558-7221","3757 US-20, Island Park, ID 83429"],["9","Ridley's Family Market","6:00 AM - 10:00 PM Daily","(307) 367-4131","55 S Fremont Ave, Pinedale, WY 82941"],["9","Pinedale Mercantile","8:00 AM - 8:00 PM Daily","(307) 367-2111","25 N Franklin Ave, Pinedale, WY 82941"],["20","Atlantic City Mercantile","10:00 AM - 6:00 PM Daily (Summer)","(307) 332-5143","100 Main St, Atlantic City, WY 82520"],["21","Conoco Station","24 Hours","(307) 324-3456","1200 Daley St, Wamsutter, WY 82336"],["11","City Market","6:00 AM - 11:00 PM Daily","(970) 879-5420","1825 Central Park Dr, Steamboat Springs, CO 80487"],["11","Safeway Steamboat","6:00 AM - 11:00 PM Daily","(970) 879-2490","1450 S Lincoln Ave, Steamboat Springs, CO 80487"],["22","City Market Frisco","6:00 AM - 11:00 PM Daily","(970) 668-3694","880 N Summit Blvd, Frisco, CO 80443"],["23","South Park Saloon & General Store","7:00 AM - 9:00 PM Daily","(719) 836-2806","4865 US-24, Hartsel, CO 80449"],["13","City Market Salida","6:00 AM - 11:00 PM Daily","(719) 539-6844","1020 E Rainbow Blvd, Salida, CO 81201"],["13","Simple Lodge & Hostel Market","7:00 AM - 9:00 PM Daily","(719) 650-7220","224 E 1st St, Salida, CO 81201"],["14","Del Norte Supermarket","7:00 AM - 9:00 PM Daily","(719) 657-3663","680 Grand Ave, Del Norte, CO 81132"],["24","Bode's General Store","9:00 AM - 6:00 PM Mon-Sat","(505) 685-4422","21196 US-84, Abiquiu, NM 87510"],["25","Cuba Mini Mart","6:00 AM - 10:00 PM Daily","(575) 289-3595","6301 US-550, Cuba, NM 87013"],["25","Cuba Trading Post","7:00 AM - 8:00 PM Daily","(575) 289-3471","100 Main St, Cuba, NM 87013"],["26","Walmart Supercenter","6:00 AM - 11:00 PM Daily","(505) 285-4000","1604 E Santa Fe Ave, Grants, NM 87020"],["26","Family Dollar","8:00 AM - 9:00 PM Daily","(505) 287-5550","1106 E Santa Fe Ave, Grants, NM 87020"],["27","Pie-O-Neer Caf\u00e9","11:00 AM - 4:00 PM Thu-Mon (Seasonal)","(575) 772-2711","US-60, Pie Town, NM 87827"],["28","Walmart Supercenter","6:00 AM - 11:00 PM Daily","(575) 388-8838","1021 US-180 E, Silver City, NM 88061"],["28","Silver Food Basket","7:00 AM - 9:00 PM Daily","(575) 538-5472","1200 N Hudson St, Silver City, NM 88061"],["28","Cobre Valley Natural Foods","9:00 AM - 6:00 PM Mon-Sat","(575) 388-5060","915 N Hudson St, Silver City, NM 88061"],["29","Hachita General Store","8:00 AM - 6:00 PM Mon-Sat","(575) 544-3344","Main St, Hachita, NM 88040"],["15","Border Patrol Station (Emergency Only)","Limited Hours","(575) 542-3434","Border Rd, Antelope Wells, NM 88020"]];
+
+const DRAFT_KEY = "resupply-builder-draft";
+const $ = (id) => document.getElementById(id);
+const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+const newId = () => `resupply-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+// ---------- state ----------
+let items = [];          // resupplies, in the app's exact shape
+let editingId = null;
+let lastDeleted = null;  // { item, index } for undo
+
+function load() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (Array.isArray(parsed)) items = parsed;
+  } catch { /* start empty */ }
+}
+function persist() {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(items)); } catch { /* not critical */ }
+}
+
+// ---------- rendering ----------
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null) n.setAttribute(k, v);
+  }
+  for (const kid of kids) if (kid != null) n.append(kid);
+  return n;
+};
+
+function fillTowns() {
+  const sel = $("f-town");
+  sel.replaceChildren(el("option", { value: "" }, "Choose a town"));
+  for (const t of TOWNS) sel.append(el("option", { value: t.id }, `${t.name}, ${t.state} · mile ${t.mile.toLocaleString()}`));
+}
+
+function renderList() {
+  const list = $("list");
+  list.replaceChildren();
+  if (!items.length) {
+    list.append(el("div", { class: "empty" }, el("strong", {}, "No resupplies yet"), "Add one above, or start from your backup or the app's list."));
+    return;
+  }
+  for (const t of TOWNS) {
+    const here = items.filter((r) => r.townId === t.id);
+    if (!here.length) continue;
+    const block = el("div", { class: "town-block" },
+      el("div", { class: "town-head" },
+        el("span", { class: "mile" }, t.mile.toLocaleString()),
+        el("span", { class: "name" }, `${t.name}, ${t.state}`),
+        el("span", { class: "n" }, String(here.length))));
+    for (const r of here) {
+      const details = [r.hours, r.phone].filter((v) => v && v !== "Hours unknown" && v !== "No phone").join(" · ");
+      block.append(el("div", { class: "stop" + (r.id === editingId ? " editing" : "") },
+        el("div", {}, el("strong", {}, r.name), details ? el("span", {}, details) : null, r.address ? el("span", {}, r.address) : null),
+        el("div", { class: "btns" },
+          el("button", { type: "button", class: "quiet", "aria-label": `Edit ${r.name}`, onclick: () => startEdit(r.id) }, "Edit"),
+          el("button", { type: "button", class: "quiet danger", "aria-label": `Delete ${r.name}`, onclick: () => remove(r.id) }, "Delete"))));
+    }
+    list.append(block);
+  }
+  // Entries whose town isn't on the route (e.g. from an older backup)
+  const orphans = items.filter((r) => !TOWN_BY_ID[r.townId]);
+  if (orphans.length) {
+    const block = el("div", { class: "town-block" }, el("div", { class: "town-head" }, el("span", { class: "mile" }, "?"), el("span", { class: "name" }, "Unknown town"), el("span", { class: "n" }, String(orphans.length))));
+    for (const r of orphans) block.append(el("div", { class: "stop" }, el("div", {}, el("strong", {}, r.name), el("span", {}, `Town id "${r.townId}" isn't on the route. Edit to pick a town.`)), el("div", { class: "btns" }, el("button", { type: "button", class: "quiet", onclick: () => startEdit(r.id) }, "Edit"), el("button", { type: "button", class: "quiet danger", onclick: () => remove(r.id) }, "Delete"))));
+    list.append(block);
+  }
+}
+
+function fileText() {
+  // Same shape the app writes and reads; town order makes the file easy to scan
+  const order = Object.fromEntries(TOWNS.map((t, i) => [t.id, i]));
+  const sorted = [...items].sort((a, b) => (order[a.townId] ?? 999) - (order[b.townId] ?? 999));
+  return JSON.stringify({ resupplies: sorted }, null, 2);
+}
+
+function renderBar() {
+  const bar = $("bar");
+  bar.replaceChildren();
+  if (lastDeleted) {
+    bar.append(el("div", { class: "undo", style: "flex:1" }, el("span", {}, `Deleted ${lastDeleted.item.name}`), el("button", { type: "button", onclick: undo }, "Undo")));
+    return;
+  }
+  const towns = new Set(items.map((r) => r.townId)).size;
+  bar.append(el("div", { class: "count" }, el("b", {}, String(items.length)), items.length === 1 ? " resupply · " : " resupplies · ", el("b", {}, String(towns)), towns === 1 ? " town" : " towns"));
+  bar.append(el("button", { type: "button", onclick: copyFile, disabled: items.length ? null : "" }, "Copy"));
+  bar.append(el("button", { type: "button", class: "primary", onclick: saveFile, disabled: items.length ? null : "" }, "Save file"));
+}
+
+function render() {
+  renderList();
+  renderBar();
+  $("preview").textContent = items.length ? fileText() : "Nothing yet.";
+}
+
+function notice(text) { $("notice").textContent = text; }
+
+// ---------- form ----------
+const fields = ["town", "name", "hours", "phone", "address"];
+function readForm() {
+  const v = Object.fromEntries(fields.map((f) => [f, $("f-" + f).value.trim()]));
+  return v;
+}
+function resetForm(keepTown = true) {
+  const town = $("f-town").value;
+  $("form").reset();
+  if (keepTown) $("f-town").value = town;
+  editingId = null;
+  $("form-title").textContent = "Add a resupply";
+  $("submit").textContent = "Add resupply";
+  $("cancel-edit").hidden = true;
+  $("form-error").hidden = true;
+}
+function startEdit(id) {
+  const r = items.find((x) => x.id === id);
+  if (!r) return;
+  editingId = id;
+  $("f-town").value = TOWN_BY_ID[r.townId] ? r.townId : "";
+  $("f-name").value = r.name;
+  $("f-hours").value = r.hours === "Hours unknown" ? "" : r.hours;
+  $("f-phone").value = r.phone === "No phone" ? "" : r.phone;
+  $("f-address").value = r.address;
+  $("form-title").textContent = "Edit resupply";
+  $("submit").textContent = "Save changes";
+  $("cancel-edit").hidden = false;
+  $("form-error").hidden = true;
+  render();
+  $("form").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  $("f-name").focus({ preventScroll: true });
+}
+function submitForm(e) {
+  e.preventDefault();
+  const v = readForm();
+  const missing = [!v.town && "a town", !v.name && "a store name"].filter(Boolean);
+  if (missing.length) {
+    $("form-error").textContent = `Add ${missing.join(" and ")} first.`;
+    $("form-error").hidden = false;
+    (!v.town ? $("f-town") : $("f-name")).focus();
+    return;
+  }
+  // Blank hours and phone are saved the way the app saves them
+  const entry = { townId: v.town, name: v.name, hours: v.hours || "Hours unknown", phone: v.phone || "No phone", address: v.address };
+  if (editingId) {
+    items = items.map((r) => (r.id === editingId ? { ...r, ...entry } : r));
+    notice(`Updated ${entry.name}.`);
+  } else {
+    items.push({ id: newId(), ...entry, timestamp: Date.now() });
+    notice(`Added ${entry.name} in ${TOWN_BY_ID[v.town].name}.`);
+  }
+  lastDeleted = null;
+  persist();
+  resetForm(true);
+  render();
+  $("f-name").focus();
+}
+function remove(id) {
+  const index = items.findIndex((r) => r.id === id);
+  if (index < 0) return;
+  lastDeleted = { item: items[index], index };
+  items.splice(index, 1);
+  if (editingId === id) resetForm(true);
+  persist();
+  render();
+  clearTimeout(remove.t);
+  remove.t = setTimeout(() => { lastDeleted = null; renderBar(); }, 6000);
+}
+function undo() {
+  if (!lastDeleted) return;
+  items.splice(lastDeleted.index, 0, lastDeleted.item);
+  lastDeleted = null;
+  persist();
+  render();
+}
+
+// ---------- starting points ----------
+// Replacing a list someone has been working on asks first, inside the page
+function confirmReplace(label, onYes) {
+  if (!items.length) return onYes();
+  const box = $("notice");
+  box.replaceChildren(
+    `Replace your ${plural(items.length, "resupply", "resupplies")} with ${label}? `,
+    el("button", { type: "button", class: "quiet", style: "color:var(--blue)", onclick: () => { notice(""); onYes(); } }, "Replace"),
+    el("button", { type: "button", class: "quiet", onclick: () => notice("") }, "Keep mine"));
+}
+function useBuiltIn() {
+  confirmReplace("the app's list", () => {
+    const now = Date.now();
+    items = BUILT_IN.map(([townId, name, hours, phone, address], i) => ({ id: `resupply-${i + 1}`, townId, name, hours, phone, address, timestamp: now }));
+    resetForm(false); persist(); render();
+    notice(`Loaded the app's ${items.length} built-in resupplies.`);
+  });
+}
+function startEmpty() {
+  confirmReplace("an empty list", () => { items = []; resetForm(false); persist(); render(); notice("Started an empty list."); });
+}
+function readBackup(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(reader.result); } catch { return notice("That file isn't a backup: it couldn't be read as JSON."); }
+    const list = Array.isArray(data) ? data : Array.isArray(data?.resupplies) ? data.resupplies : null;
+    if (!list) return notice("No resupplies found in that file. Use the file from Export All Data.");
+    const clean = list
+      .filter((r) => r && typeof r.name === "string" && r.name.trim())
+      .map((r) => ({
+        id: typeof r.id === "string" && r.id ? r.id : newId(),
+        townId: String(r.townId ?? ""),
+        name: r.name.trim(),
+        hours: typeof r.hours === "string" && r.hours.trim() ? r.hours.trim() : "Hours unknown",
+        phone: typeof r.phone === "string" && r.phone.trim() ? r.phone.trim() : "No phone",
+        address: typeof r.address === "string" ? r.address.trim() : "",
+        timestamp: Number.isFinite(r.timestamp) ? r.timestamp : Date.now(),
+      }));
+    confirmReplace("the backup's list", () => {
+      items = clean; resetForm(false); persist(); render();
+      const skipped = list.length - clean.length;
+      notice(`Loaded ${plural(clean.length, "resupply", "resupplies")} from ${file.name}.` + (skipped ? ` Skipped ${skipped} without a store name.` : ""));
+    });
+  };
+  reader.onerror = () => notice("That file couldn't be opened. Try again.");
+  reader.readAsText(file);
+}
+
+// ---------- saving ----------
+const fileName = () => `tour-divide-resupplies-${new Date().toISOString().slice(0, 10)}.json`;
+function saveFile() {
+  const name = fileName();
+  const url = URL.createObjectURL(new Blob([fileText()], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notice(`Saved ${name}. Next, import it in the app's Settings.`);
+}
+async function copyFile() {
+  const text = fileText();
+  try {
+    await navigator.clipboard.writeText(text);
+    notice("Copied. Paste it into a file named resupplies.json.");
+  } catch {
+    // Fall back to selecting the text so it can be copied by hand
+    const d = document.querySelector("details");
+    d.open = true;
+    const range = document.createRange();
+    range.selectNodeContents($("preview"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    notice("Copy the selected text, then paste it into a file named resupplies.json.");
+  }
+}
+
+// ---------- wire up ----------
+fillTowns();
+load();
+render();
+$("form").addEventListener("submit", submitForm);
+$("cancel-edit").addEventListener("click", () => { resetForm(true); render(); });
+$("load-builtin").addEventListener("click", useBuiltIn);
+$("clear-all").addEventListener("click", startEmpty);
+$("load-backup").addEventListener("click", () => $("backup-file").click());
+$("backup-file").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) readBackup(f); e.target.value = ""; });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

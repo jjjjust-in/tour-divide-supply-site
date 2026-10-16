@@ -274,6 +274,10 @@ body {
   margin-bottom: 0;
 }
 
+.feature-copy .feature-link {
+  margin-top: 14px;
+}
+
 .highlight {
   color: #40c8ef;
   font-weight: 700;
