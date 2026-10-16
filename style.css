@@ -19,23 +19,6 @@ body {
   padding: 8vh 0;
 }
 
-/* ——— Dev badge ——— */
-.dev-badge {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 10;
-  background: white;
-  border: 3px solid #40c8ef;
-  color: #231f20;
-  font-family: 'Inconsolata', monospace;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 6px 12px;
-}
-
 .scene {
   display: flex;
   align-items: center;
@@ -355,13 +338,6 @@ a.highlight {
   /* Disable hover scale on touch */
   .phone-wrap:hover {
     transform: none;
-  }
-
-  .dev-badge {
-    top: 12px;
-    right: 12px;
-    font-size: 10px;
-    padding: 5px 9px;
   }
 
   .about-heading {

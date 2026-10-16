@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The App · Tour Divide Supply</title>
+  <meta name="description" content="Tour Divide Supply is a phone app for the 2,745 mile Tour Divide: every town and resupply, the route and its climbs, a ride journal and a race recap. It works without cell signal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    /* Same type and color as the homepage: Instrument Sans headings, Inconsolata copy, the app's blue */
+    :root {
+      --blue: #40c8ef;
+      --ink: #231f20;
+      --copy: #5c5c5c;
+      --soft: #6b6b6b;
+      --tile: #f2f2f0;
+      --display: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #fff; color: var(--ink); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    .page { max-width: 940px; margin: 0 auto; padding: 40px 32px 0; }
+
+    .home { display: block; width: min(260px, 70vw); margin: 0 auto 72px; opacity: 0.85; transition: opacity .2s; }
+    .home:hover { opacity: 1; }
+
+    .eyebrow { font: 700 13px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    h1 { font: 700 48px/1.05 var(--display); letter-spacing: -0.035em; margin-bottom: 18px; text-wrap: balance; }
+    h2 { font: 700 34px/1.1 var(--display); letter-spacing: -0.03em; margin-bottom: 12px; text-wrap: balance; }
+    h3 { font: 700 26px/1.15 var(--display); letter-spacing: -0.025em; margin-bottom: 14px; text-wrap: balance; }
+    p, li { font: 600 15px/1.7 var(--mono); color: var(--copy); }
+    .lead { font-size: 17px; max-width: 46ch; }
+    .highlight { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid rgba(64, 200, 239, .5); outline-offset: 3px; border-radius: 4px; }
+
+    /* A phone screen: the real app at 375 x 812, framed like a handset */
+    .screen {
+      width: 100%;
+      max-width: 250px;
+      aspect-ratio: 375 / 812;
+      border: 7px solid var(--ink);
+      border-radius: 36px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+    }
+    .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+    /* Hero */
+    .hero { display: flex; align-items: center; gap: 56px; }
+    .hero-copy { flex: 1; min-width: 0; }
+    .hero-media { flex: 0 0 auto; width: 38%; display: flex; justify-content: center; background: var(--tile); border-radius: 16px; padding: 36px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 28px; }
+    .facts div { display: flex; flex-direction: column; }
+    .facts b { font: 700 30px/1 var(--display); letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .facts span { font: 700 12px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+
+    section + section { margin-top: 112px; }
+
+    /* How it's used: the three stages of a ride, in order */
+    .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    .stage { border: 2px solid var(--blue); border-radius: 12px; padding: 24px; }
+    .stage .eyebrow { margin-bottom: 8px; }
+    .stage h3 { font-size: 20px; margin-bottom: 12px; }
+    .stage ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .stage li { font-size: 14px; line-height: 1.55; padding-left: 16px; position: relative; }
+    .stage li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+    /* Features: alternating screen and copy, like the homepage */
+    .feature { display: flex; align-items: center; gap: 56px; }
+    .feature + .feature { margin-top: 72px; }
+    .feature-reverse { flex-direction: row-reverse; }
+    .feature-media { flex: 0 0 auto; width: 38%; display: flex; justify-content: center; background: var(--tile); border-radius: 16px; padding: 36px; }
+    .feature-copy { flex: 1; min-width: 0; }
+    .feature-copy p + p { margin-top: 12px; }
+    .feature-copy .note { font-size: 13px; color: var(--soft); border-left: 3px solid var(--blue); padding-left: 12px; }
+    .pair { display: flex; gap: 14px; justify-content: center; }
+    .pair .screen { max-width: 190px; }
+
+    /* Offline and settings */
+    .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+    .tile { background: var(--tile); border-radius: 16px; padding: 24px 26px; }
+    .tile h3 { font-size: 19px; margin-bottom: 8px; }
+    .tile p { font-size: 14px; line-height: 1.6; }
+
+    .cta { background: var(--tile); border-radius: 16px; padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .cta h2 { font-size: 26px; margin-bottom: 6px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--blue); color: #fff; text-decoration: none; font: 600 15px/1 var(--display); white-space: nowrap; transition: background-color .15s; }
+    .button:hover { background: #00b6eb; }
+
+    .site-footer { text-align: center; padding: 72px 32px 40px; }
+    .site-footer p { font-size: 13px; color: var(--soft); }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+    @media (max-width: 760px) {
+      .page { padding: 28px 20px 0; }
+      .home { margin-bottom: 48px; }
+      h1 { font-size: 34px; }
+      h2 { font-size: 26px; }
+      h3 { font-size: 20px; }
+      p, li { font-size: 13px; }
+      .lead { font-size: 14px; }
+      .hero, .feature, .feature-reverse { flex-direction: column; gap: 24px; }
+      .hero-media, .feature-media { width: 100%; padding: 28px; }
+      .screen { max-width: 220px; }
+      .pair .screen { max-width: 46%; }
+      .stages, .grid4 { grid-template-columns: 1fr; }
+      section + section { margin-top: 80px; }
+      .feature + .feature { margin-top: 56px; }
+      .cta { flex-direction: column; align-items: flex-start; padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a class="home" href="/" aria-label="Tour Divide Supply home"><img src="Logo Lockup.svg" alt="tourdividesupply.com" /></a>
+
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">The App</p>
+        <h1 id="title">Digital Companion</h1>
+        <p class="lead">Every town, every resupply and every big climb from Banff to Antelope Wells, in your pocket. It finds you on the route with GPS, keeps your journal, and works with no cell signal.</p>
+        <div class="facts" aria-label="The route at a glance">
+          <div><b>2,745</b><span>Route miles</span></div>
+          <div><b>26</b><span>Towns</span></div>
+          <div><b>23</b><span>Passes &amp; climbs</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="screen"><img src="app-screens/route-map.jpg" alt="The Route map: the Tour Divide drawn across Montana, Idaho, Wyoming, Colorado and New Mexico on a 100 mile grid, with the rider's position near Pinedale and a card reading Pinedale, WY, 36 miles ahead." /></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <p class="eyebrow">How it's used</p>
+      <h2 id="how">Before, during and after the ride</h2>
+      <div class="stages">
+        <div class="stage">
+          <p class="eyebrow">Before</p>
+          <h3>Plan the stops</h3>
+          <ul>
+            <li>Pick your direction, southbound or northbound, and your units.</li>
+            <li>Load the stores, cafés and services you're counting on, town by town.</li>
+            <li>Watch the countdown to the Grand Départ.</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <p class="eyebrow">During</p>
+          <h3>Ride the route</h3>
+          <ul>
+            <li>See where you are and how far it is to the next town or pass.</li>
+            <li>Check hours and phone numbers before you roll into town.</li>
+            <li>Write a line or snap a photo at each stop, and record each state you cross.</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <p class="eyebrow">After</p>
+          <h3>Keep the story</h3>
+          <ul>
+            <li>Read your journal back in route order.</li>
+            <li>Turn the year into a Race Recap for your Instagram Story.</li>
+            <li>Export a backup of everything you saved.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="features">
+      <p class="eyebrow">Features</p>
+      <h2 id="features">What's inside</h2>
+      <div style="margin-top: 40px">
+
+        <div class="feature">
+          <div class="feature-media">
+            <div class="screen"><img src="app-screens/itinerary.jpg" alt="The Itinerary: towns listed with their route mileage. Pinedale, WY is open, showing elevation 7175 feet, population 2030, 85 miles to the next town, three facts about the town, and its saved resupplies." loading="lazy" /></div>
+          </div>
+          <div class="feature-copy">
+            <p class="eyebrow">Itinerary</p>
+            <h3>Every town, in riding order</h3>
+            <p>All 26 towns with their mileposts, plus the border crossing. Open a town for its elevation, population and the distance to the next one, along with the resupplies and journal entries you've saved there.</p>
+            <p>Riding northbound? The list and every milepost flip to count from Antelope Wells.</p>
+            <p class="note">Mileposts are rounded to the nearest 5. What's 5 miles amongst friends and 2,745?</p>
+          </div>
+        </div>
+
+        <div class="feature feature-reverse">
+          <div class="feature-media">
+            <div class="pair">
+              <div class="screen"><img src="app-screens/route-map.jpg" alt="The Route map with the rider's position marked near Pinedale." loading="lazy" /></div>
+              <div class="screen"><img src="app-screens/route-elevation.jpg" alt="The elevation profile of the whole route, with passes marked and a card reading Lander Cutoff, 8240 feet, 96 miles ahead." loading="lazy" /></div>
+            </div>
+          </div>
+          <div class="feature-copy">
+            <p class="eyebrow">Route</p>
+            <h3>Where you are, and what's next</h3>
+            <p>The route is drawn on a grid of 100 mile squares across five states. GPS puts you on it and the card tells you how far the next town is. If you've wandered off route, it tells you how far you are from the line.</p>
+            <p>Switch to Elevation to step through 23 passes and climbs, from Koko Claims to Hachita Peak, each with its height and the distance to it.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-media">
+            <div class="screen"><img src="app-screens/add-resupply.jpg" alt="The New Resupply form, filled in for Ridley's Family Market in Pinedale, Wyoming, with hours, phone and address." loading="lazy" /></div>
+          </div>
+          <div class="feature-copy">
+            <p class="eyebrow">Resupplies</p>
+            <h3>Hours and numbers before you get there</h3>
+            <p>Save the store, café or service you're counting on in each town, with its hours, phone number and address. The app comes with 41 to start from, covering every town on the route.</p>
+            <p>Planning from a computer? Build your whole list with the <a class="highlight" href="resupply-builder.html">Resupply Builder</a> and import it in one go.</p>
+          </div>
+        </div>
+
+        <div class="feature feature-reverse">
+          <div class="feature-media">
+            <div class="screen"><img src="app-screens/journal.jpg" alt="The Journal: entries from Banff dated September 5 and 6, 2026, with a town filter and a 2026 Race Recap button above them." loading="lazy" /></div>
+          </div>
+          <div class="feature-copy">
+            <p class="eyebrow">Journal</p>
+            <h3>The parts that don't show up on Strava</h3>
+            <p>Write an entry from any town, add a photo, or both. Entries read back in route order, and you can narrow them to a single town to see everything that happened there.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-media">
+            <div class="screen"><img src="app-screens/race-recap.jpg" alt="The 2026 Race Recap: a story slide titled Where You Wrote, showing the route map with the 20 towns that have journal entries." loading="lazy" /></div>
+          </div>
+          <div class="feature-copy">
+            <p class="eyebrow">Race Recap</p>
+            <h3>Your ride, ready for your Story</h3>
+            <p>When the ride is done, the app turns it into a set of Instagram Story slides: a cover with your days and entries, a map of the towns you wrote from, a mosaic of your photos, a favorite line from your journal, and your ride by the numbers.</p>
+            <p>Share them all at once or save them one at a time.</p>
+          </div>
+        </div>
+
+        <div class="feature feature-reverse">
+          <div class="feature-media">
+            <div class="screen"><img src="app-screens/timer.jpg" alt="The countdown: Tour Divide starts Friday, June 11, 2027, with 237 days, 8 hours, 48 minutes and 23 seconds to go." loading="lazy" /></div>
+          </div>
+          <div class="feature-copy">
+            <p class="eyebrow">Countdown &amp; Ride Timer</p>
+            <h3>From the start line to the border</h3>
+            <p>A countdown to the Grand Départ, the second Friday in June. Once you roll out, switch to the stopwatch, record the time as you cross into each state, and save the ride as a finish or a scratch.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="signal">
+      <p class="eyebrow">Built for the backcountry</p>
+      <h2 id="signal">Made for no signal</h2>
+      <div class="grid4">
+        <div class="tile">
+          <h3>Works offline</h3>
+          <p>Once it's on your home screen, the whole app opens without a connection. Placing you on the route is done on the phone, so GPS works where there's no cell service.</p>
+        </div>
+        <div class="tile">
+          <h3>Easy on the battery</h3>
+          <p>It finds you once when you open the map, then only when you tap the locate button.</p>
+        </div>
+        <div class="tile">
+          <h3>Your data stays yours</h3>
+          <p>Journal entries, photos and resupplies are kept on your phone. Export a backup file any time and import it on a new phone.</p>
+        </div>
+        <div class="tile">
+          <h3>Set it up your way</h3>
+          <p>Southbound or northbound, miles or kilometers, and location on or off.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="builder">
+      <div>
+        <h2 id="builder">Getting ready for the start?</h2>
+        <p>Build your resupply list on a computer and load it into the app.</p>
+      </div>
+      <a class="button" href="resupply-builder.html">Open the Resupply Builder</a>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Tour Divide Supply &middot; Built by <a class="highlight" href="https://jjjjust.in" target="_blank" rel="noopener">JJJJustin</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
