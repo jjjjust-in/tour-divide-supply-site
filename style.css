@@ -498,8 +498,8 @@ a.highlight {
 
 .it-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 56px 0;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 48px 0 0;
   border-top: 2px solid var(--ink);
 }
 
@@ -520,7 +520,7 @@ a.highlight {
   font-variant-numeric: tabular-nums;
 }
 
-.it-stats span, .it-list-head {
+.it-stats span {
   font-family: 'Inconsolata', monospace;
   font-weight: 700;
   font-size: 11px;
@@ -529,42 +529,23 @@ a.highlight {
   color: #6b6b6b;
 }
 
-/* The 26 towns, set like the app's itinerary */
-.it-list {
-  background: var(--tag);
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-  padding: 24px 28px 18px;
-}
-
-.it-list-head { display: flex; justify-content: space-between; margin-bottom: 10px; }
-
-.it-list ol {
-  list-style: none;
-  columns: 3;
-  column-gap: 40px;
-}
-
-.it-list li {
+/* The 26 towns, hand-lettered, beside the copy and numbers */
+.it-body {
   display: grid;
-  grid-template-columns: 52px 1fr auto;
-  align-items: baseline;
-  gap: 10px;
-  padding: 7px 0;
-  break-inside: avoid;
-  font-family: 'Inconsolata', monospace;
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--ink);
+  grid-template-columns: 1fr minmax(260px, 380px);
+  gap: 64px;
+  align-items: start;
 }
 
-.it-mile { color: #1d9cc2; font-variant-numeric: tabular-nums; text-align: right; }
-.it-town { font-family: 'Instrument Sans', sans-serif; font-size: 15px; letter-spacing: -0.01em; }
-.it-state { font-size: 11px; color: #6b6b6b; letter-spacing: 0.08em; }
+.it-hand {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
 
 @media (max-width: 860px) {
-  .it-stats { grid-template-columns: repeat(2, 1fr); }
-  .it-list ol { columns: 2; }
+  .it-body { grid-template-columns: 1fr; gap: 40px; }
+  .it-hand { max-width: 360px; margin: 0 auto; }
 }
 
 @media (max-width: 700px) {
@@ -572,8 +553,6 @@ a.highlight {
   .it-head { font-size: clamp(52px, 16vw, 72px); }
   .it-lead { font-size: 14px; }
   .it-stats { margin: 36px 0; }
-  .it-list { padding: 18px; }
-  .it-list ol { columns: 1; }
 }
 
 /* ——— Footer ——— */
