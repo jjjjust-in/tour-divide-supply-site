@@ -498,8 +498,8 @@ a.highlight {
 
 .it-stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  margin: 48px 0 0;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 56px 0 0;
   border-top: 2px solid var(--ink);
 }
 
@@ -530,22 +530,19 @@ a.highlight {
 }
 
 /* The 26 towns, hand-lettered, beside the copy and numbers */
-.it-body {
-  display: grid;
-  grid-template-columns: 1fr minmax(260px, 380px);
-  gap: 64px;
-  align-items: start;
-}
+.it-body { display: block; }
 
 .it-hand {
-  width: 100%;
+  display: block;
+  width: min(100%, 560px);
   height: auto;
+  margin: 96px auto 0;
   mix-blend-mode: multiply;
 }
 
 @media (max-width: 860px) {
-  .it-body { grid-template-columns: 1fr; gap: 40px; }
-  .it-hand { max-width: 360px; margin: 0 auto; }
+  .it-stats { grid-template-columns: repeat(2, 1fr); }
+  .it-hand { width: min(100%, 420px); margin-top: 56px; }
 }
 
 @media (max-width: 700px) {
