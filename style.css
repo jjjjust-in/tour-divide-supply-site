@@ -302,12 +302,10 @@ a.highlight {
 .title-block {
   display: grid;
   grid-template-columns: 1fr;
-  border: 2px solid var(--ink);
-  background: var(--tag);
-  margin-bottom: 48px;
+  margin-bottom: 56px;
 }
 
-.tb-main { padding: 40px 40px 32px; }
+.tb-main { padding: 0 0 28px; }
 
 .tb-label, .tb-grid dt, .tag-head, .tag-fields dt, .tag-links a {
   font-family: 'Inconsolata', monospace;
@@ -337,7 +335,7 @@ a.highlight {
 }
 
 .tb-grid { display: grid; }
-.tb-grid { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 48px; padding: 0 40px 32px; }
+.tb-grid { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 48px; padding: 0; }
 .tb-grid div { padding: 0; }
 .tb-grid dt { font-size: 10px; color: #6b6b6b; margin-bottom: 4px; }
 .tb-grid dd { font-family: 'Inconsolata', monospace; font-weight: 700; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -462,9 +460,9 @@ a.highlight {
 @media (max-width: 700px) {
   .shop { padding: 64px 16px; }
   .title-block { grid-template-columns: 1fr; }
-  .tb-main { padding: 22px 22px 0; }
+  .tb-main { padding: 0; }
   .title-block h2 { font-size: clamp(52px, 16vw, 72px); }
-  .tb-grid { grid-template-columns: 1fr 1fr; gap: 14px 20px; padding: 18px 22px 22px; }
+  .tb-grid { grid-template-columns: 1fr 1fr; gap: 14px 20px; padding: 20px 0 0; }
   .tb-note { font-size: 13px; }
   .tb-grid dd { font-size: 12px; }
   .tags { grid-template-columns: 1fr; gap: 24px; }
