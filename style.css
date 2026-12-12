@@ -301,13 +301,13 @@ a.highlight {
 /* Title block, like the corner of a plat map */
 .title-block {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1fr;
   border: 2px solid var(--ink);
   background: var(--tag);
   margin-bottom: 48px;
 }
 
-.tb-main { padding: 28px 32px; }
+.tb-main { padding: 40px 40px 32px; }
 
 .tb-label, .tb-grid dt, .tag-head, .tag-fields dt, .tag-links a {
   font-family: 'Inconsolata', monospace;
@@ -321,9 +321,10 @@ a.highlight {
 .title-block h2 {
   font-family: 'Instrument Sans', sans-serif;
   font-weight: 700;
-  font-size: 40px;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: clamp(64px, 11vw, 148px);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  margin: 6px 0 4px -0.04em;
   color: var(--ink);
 }
 
@@ -335,9 +336,9 @@ a.highlight {
   margin-top: 10px;
 }
 
-.tb-grid { display: grid; grid-template-columns: 1fr 1fr; }
-.tb-grid { align-content: center; padding: 18px 0; }
-.tb-grid div { padding: 8px 18px; }
+.tb-grid { display: grid; }
+.tb-grid { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 48px; padding: 0 40px 32px; }
+.tb-grid div { padding: 0; }
 .tb-grid dt { font-size: 10px; color: #6b6b6b; margin-bottom: 4px; }
 .tb-grid dd { font-family: 'Inconsolata', monospace; font-weight: 700; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
 
@@ -462,7 +463,8 @@ a.highlight {
   .shop { padding: 64px 16px; }
   .title-block { grid-template-columns: 1fr; }
   .tb-main { padding: 22px 22px 0; }
-  .title-block h2 { font-size: 30px; }
+  .title-block h2 { font-size: clamp(52px, 16vw, 72px); }
+  .tb-grid { grid-template-columns: 1fr 1fr; gap: 14px 20px; padding: 18px 22px 22px; }
   .tb-note { font-size: 13px; }
   .tb-grid dd { font-size: 12px; }
   .tags { grid-template-columns: 1fr; gap: 24px; }
