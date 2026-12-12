@@ -228,7 +228,7 @@ pre { margin: 8px 0 0; max-height: 280px; overflow: auto; background: var(--blue
 
 <script>
 // Towns in route order (southbound), with the ids the app uses
-const TOWNS = [["1","Banff","AB",0],["2","Fernie","BC",155],["3","Eureka","MT",270],["4","Whitefish","MT",360],["5","Ovando","MT",530],["16","Lincoln","MT",570],["17","Helena","MT",630],["18","Butte","MT",700],["19","Wise River","MT",755],["6","Lima","MT",890],["8","Island Park","ID",990],["9","Pinedale","WY",1215],["20","Atlantic City","WY",1300],["21","Wamsutter","WY",1400],["11","Steamboat Springs","CO",1535],["22","Frisco","CO",1665],["23","Hartsel","CO",1730],["13","Salida","CO",1775],["14","Del Norte","CO",1930],["24","Abiquiu","NM",2100],["25","Cuba","NM",2175],["26","Grants","NM",2300],["27","Pie Town","NM",2370],["28","Silver City","NM",2545],["29","Hachita","NM",2630],["15","Antelope Wells","NM",2700]]
+const TOWNS = [["1","Banff","AB",0],["2","Fernie","BC",155],["3","Eureka","MT",275],["4","Whitefish","MT",365],["5","Ovando","MT",535],["16","Lincoln","MT",575],["17","Helena","MT",635],["18","Butte","MT",715],["19","Wise River","MT",760],["6","Lima","MT",900],["8","Island Park","ID",1000],["9","Pinedale","WY",1225],["20","Atlantic City","WY",1310],["21","Wamsutter","WY",1405],["11","Steamboat Springs","CO",1545],["22","Frisco","CO",1680],["23","Hartsel","CO",1745],["13","Salida","CO",1790],["14","Del Norte","CO",1945],["24","Abiquiu","NM",2115],["25","Cuba","NM",2195],["26","Grants","NM",2315],["27","Pie Town","NM",2385],["28","Silver City","NM",2560],["29","Hachita","NM",2650],["15","Antelope Wells","NM",2700]]
   .map(([id, name, state, mile]) => ({ id, name, state, mile }));
 const TOWN_BY_ID = Object.fromEntries(TOWNS.map((t) => [t.id, t]));
 
