@@ -384,7 +384,7 @@ a.highlight {
   color: #1d9cc2;
   background: rgba(64, 200, 239, 0.14);
   border: 1.5px solid #40c8ef;
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 4px 10px;
   line-height: 1;
 }
