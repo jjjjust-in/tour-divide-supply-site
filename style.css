@@ -470,6 +470,112 @@ a.highlight {
   .tag p, .tag-lead p { font-size: 13px; }
 }
 
+/* ——— Itinerary: the route, distilled ——— */
+.itinerary {
+  padding: 12vh 32px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.it-head {
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(64px, 11vw, 148px);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  margin: 6px 0 24px -0.04em;
+}
+
+.it-lead {
+  font-family: 'Inconsolata', monospace;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #3f3f3f;
+  max-width: 54ch;
+}
+
+.it-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 56px 0;
+  border-top: 2px solid var(--ink);
+}
+
+.it-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 20px 22px 0;
+}
+
+.it-stats b {
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.it-stats span, .it-list-head {
+  font-family: 'Inconsolata', monospace;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+/* The 26 towns, set like the app's itinerary */
+.it-list {
+  background: var(--tag);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 24px 28px 18px;
+}
+
+.it-list-head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+
+.it-list ol {
+  list-style: none;
+  columns: 3;
+  column-gap: 40px;
+}
+
+.it-list li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  break-inside: avoid;
+  font-family: 'Inconsolata', monospace;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.it-mile { color: #1d9cc2; font-variant-numeric: tabular-nums; text-align: right; }
+.it-town { font-family: 'Instrument Sans', sans-serif; font-size: 15px; letter-spacing: -0.01em; }
+.it-state { font-size: 11px; color: #6b6b6b; letter-spacing: 0.08em; }
+
+@media (max-width: 860px) {
+  .it-stats { grid-template-columns: repeat(2, 1fr); }
+  .it-list ol { columns: 2; }
+}
+
+@media (max-width: 700px) {
+  .itinerary { padding: 64px 16px 0; }
+  .it-head { font-size: clamp(52px, 16vw, 72px); }
+  .it-lead { font-size: 14px; }
+  .it-stats { margin: 36px 0; }
+  .it-list { padding: 18px; }
+  .it-list ol { columns: 1; }
+}
+
 /* ——— Footer ——— */
 .benchmark { display: block; width: 132px; height: 132px; margin: 0 auto 20px; }
 
